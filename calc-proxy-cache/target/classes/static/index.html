@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora con Caché y Proxy</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #121212;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        h1 {
+            color: #00e676;
+            margin-bottom: 20px;
+        }
+
+        .calculator {
+            background: #1e1e1e;
+            padding: 20px 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 10px rgba(0, 230, 118, 0.5);
+            text-align: center;
+        }
+
+        input {
+            width: 80px;
+            padding: 10px;
+            margin: 10px;
+            border: none;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        button {
+            background: #00e676;
+            border: none;
+            color: #000;
+            padding: 10px 15px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #69f0ae;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 1.5em;
+            color: #ffeb3b;
+        }
+    </style>
+</head>
+<body>
+<h1>Calculadora con Caché y Proxy</h1>
+<div class="calculator">
+    <input type="number" id="a" placeholder="A">
+    <input type="number" id="b" placeholder="B">
+    <div>
+        <button onclick="calculate('add')">+</button>
+        <button onclick="calculate('subtract')">−</button>
+        <button onclick="calculate('multiply')">×</button>
+        <button onclick="calculate('divide')">÷</button>
+    </div>
+    <div id="result">Resultado: —</div>
+</div>
+
+<script>
+    async function calculate(operation) {
+        const a = document.getElementById("a").value;
+        const b = document.getElementById("b").value;
+        if (a === "" || b === "") {
+            alert("Por favor ingresa ambos números");
+            return;
+        }
+
+        const url = `/api/${operation}?a=${a}&b=${b}`;
+        try {
+            const response = await fetch(url);
+            if (!response.ok) throw new Error("Error al conectar con el backend");
+            const result = await response.text();
+            document.getElementById("result").textContent = `Resultado: ${result}`;
+        } catch (error) {
+            document.getElementById("result").textContent = "❌ Error de conexión";
+        }
+    }
+</script>
+</body>
+</html>
